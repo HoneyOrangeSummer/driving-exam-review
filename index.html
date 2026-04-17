@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科目一题库管理</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>科目一题库管理</h1>
+
+    <div class="nav">
+      <button id="navInput" class="active" type="button">录入</button>
+      <button id="navLibrary" type="button">题库</button>
+      <button id="navReview" type="button">复习</button>
+    </div>
+
+    <!-- 录入页 -->
+    <section id="pageInput" class="page active">
+      <div class="card">
+        <h2>录入题目</h2>
+
+        <div class="row">
+          <div class="field">
+            <label for="questionType">题型</label>
+            <select id="questionType">
+              <option value="single">选择题</option>
+              <option value="judge">判断题</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="answer">正确答案</label>
+            <select id="answer"></select>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="stem">题干</label>
+          <textarea id="stem" placeholder="请输入题干"></textarea>
+        </div>
+
+        <div id="singleOptions">
+          <div class="row">
+            <div class="field">
+              <label for="optionA">选项 A</label>
+              <input id="optionA" type="text" placeholder="请输入选项 A" />
+            </div>
+            <div class="field">
+              <label for="optionB">选项 B</label>
+              <input id="optionB" type="text" placeholder="请输入选项 B" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="optionC">选项 C</label>
+              <input id="optionC" type="text" placeholder="请输入选项 C" />
+            </div>
+            <div class="field">
+              <label for="optionD">选项 D</label>
+              <input id="optionD" type="text" placeholder="请输入选项 D" />
+            </div>
+          </div>
+        </div>
+
+        <div id="judgeTips" class="field full hidden">
+          <div class="tips">判断题默认选项：A=正确，B=错误</div>
+        </div>
+
+        <div class="field full">
+          <label for="analysis">分析 / 口诀</label>
+          <textarea id="analysis" placeholder="请输入你的口诀、记忆点、分析"></textarea>
+        </div>
+
+        <div class="btns">
+          <button id="saveBtn" class="primary-btn" type="button">保存题目</button>
+          <button id="resetBtn" class="secondary-btn" type="button">清空表单</button>
+        </div>
+
+        <div id="formModeText" class="muted">当前为新增模式</div>
+      </div>
+    </section>
+
+    <!-- 题库页 -->
+    <section id="pageLibrary" class="page">
+      <div class="card">
+        <h2>题库</h2>
+
+        <div class="btns" style="margin-bottom: 12px;">
+          <button id="bindJsonBtn" class="primary-btn" type="button">导入 JSON 文件</button>
+          <button id="saveJsonBtn" class="secondary-btn" type="button">保存 JSON 文件</button>
+          <button id="exportJsonBtn" class="secondary-btn" type="button">下载 JSON 备份</button>
+        </div>
+
+        <div id="fileStatus" class="muted">当前未导入本地 JSON 文件</div>
+
+        <div class="field full" style="margin-top: 12px;">
+          <label for="librarySearchInput">搜索题目</label>
+          <input id="librarySearchInput" type="text" placeholder="输入关键词，按题干和分析搜索" />
+        </div>
+
+        <div id="stats" class="stats-box">当前共 0 题</div>
+
+        <div id="questionList"></div>
+
+        <div id="paginationBar" class="pagination hidden">
+          <button id="prevPageBtn" class="secondary-btn" type="button">上一页</button>
+          <div id="paginationInfo" class="pagination-info">第 1 / 1 页</div>
+          <button id="nextPageBtn" class="secondary-btn" type="button">下一页</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 复习页 -->
+    <section id="pageReview" class="page">
+      <div class="card review-page-card">
+        <h2>复习</h2>
+
+        <div id="reviewMeta" class="stats-box">当前共 0 题</div>
+
+        <div class="review-mode-bar">
+          <button id="reviewAllModeBtn" class="secondary-btn active-mode-btn" type="button">全部题目</button>
+          <button id="reviewWrongModeBtn" class="secondary-btn" type="button">错题重做</button>
+          <button id="reviewUnansweredModeBtn" class="secondary-btn" type="button">未作答题</button>
+          <button id="clearWrongBtn" class="secondary-btn" type="button">清空错题</button>
+        </div>
+
+        <div id="reviewEmpty" class="empty hidden">还没有题目，先去录入页添加题目吧。</div>
+
+        <div id="reviewCard" class="review-card hidden">
+          <div id="reviewQuestionInfo" class="meta"></div>
+          <div id="reviewStem" class="review-stem"></div>
+          <div id="reviewOptions" class="review-options"></div>
+
+          <div id="reviewAnswerBox" class="review-answer hidden"></div>
+          <div id="reviewAnalysisBox" class="review-analysis hidden"></div>
+        </div>
+      </div>
+
+      <div class="review-bottom-bar">
+        <button id="reviewPrevBtn" class="secondary-btn" type="button">上一题</button>
+        <button id="reviewNextBtn" class="secondary-btn" type="button">下一题</button>
+        <button id="reviewRandomBtn" class="secondary-btn" type="button">随机一题</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+
+</html>
